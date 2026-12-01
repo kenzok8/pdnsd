@@ -325,7 +325,7 @@ static const char *zone_add(zone_array *za, const char *zone, unsigned int len);
 
 #define STRNCP(dst,src,len,errmsg)		\
 {						\
-  if ((len)<sizeof(dst)) {			\
+  if ((size_t)(len)<sizeof(dst)) {			\
     memcpy(dst,src,len);			\
     (dst)[len]=0;				\
   }						\
@@ -500,7 +500,7 @@ int confparse(FILE* in, char *prestr, globparm_t *global, servparm_array *server
 # define SCAN_STRING(cur,buf,len) {					\
     if(((len)=scan_string(&(cur),buf,sizeof(buf),&scanstrerr))==-1)	\
       {CLEANUP_HANDLERS; goto string_err;}				\
-    else if((len)>=sizeof(buf))						\
+    else if((size_t)(len)>=sizeof(buf))						\
       {CLEANUP_HANDLERS; goto string_too_long;}				\
   }
 # define REPORT_ERROR(msg) (*errstr=report_error(conftype,linenr,msg))
