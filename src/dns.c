@@ -51,7 +51,7 @@ int decompress_name(unsigned char *msg, size_t msgsz, unsigned char **src, size_
 
 	if (newsz==0)
 		goto name_outside_data;
-	if (lptr-msg>=msgsz)
+	if ((size_t)(lptr-msg)>=msgsz)
 		goto name_outside_msg;
 
 	for(;;) {
@@ -63,7 +63,7 @@ int decompress_name(unsigned char *msg, size_t msgsz, unsigned char **src, size_
 				goto unsupported_lbl_bits;
 			if (newsz==0)
 				goto name_outside_data;
-			if (lptr-msg>=msgsz)
+			if ((size_t)(lptr-msg)>=msgsz)
 				goto name_outside_msg;
 			newsz--;
 			offs=((lb&0x3f)<<8)|(*lptr);
@@ -78,7 +78,7 @@ int decompress_name(unsigned char *msg, size_t msgsz, unsigned char **src, size_
 
 		if (newsz<=lb)
 			goto name_outside_data;
-		if (lptr+lb-msg>=msgsz)
+		if ((size_t)(lptr+lb-msg)>=msgsz)
 			goto name_outside_msg;
 		if (tpos+lb>DNSNAMEBUFSIZE-1) /* terminating null byte has to follow */
 			goto name_buf_full;
@@ -99,7 +99,7 @@ int decompress_name(unsigned char *msg, size_t msgsz, unsigned char **src, size_
 		while(lb>0x3f) {
  			if (lb<0xc0)     /* The two highest bits must be either 00 or 11 */
 				goto unsupported_lbl_bits;
-			if (lptr-msg>=msgsz)
+			if ((size_t)(lptr-msg)>=msgsz)
 				goto name_outside_msg;
 			if (++hops>255)
 				goto too_many_hops;
@@ -113,7 +113,7 @@ int decompress_name(unsigned char *msg, size_t msgsz, unsigned char **src, size_
 		if (lb==0)
 			break;
 
-		if (lptr+lb-msg>=msgsz)
+		if ((size_t)(lptr+lb-msg)>=msgsz)
 			goto name_outside_msg;
 		if(tpos+lb>DNSNAMEBUFSIZE-1) /* terminating null byte has to follow */
 			goto name_buf_full;

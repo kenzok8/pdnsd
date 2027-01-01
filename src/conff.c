@@ -555,7 +555,7 @@ static int report_server_stat(int f,int i)
 	fsprintf_or_return(f,"\tRandomize server query order: %s\n",st->rand_servers?"yes":"no");
 	fsprintf_or_return(f,"\tDefault policy: %s\n",const_name(st->policy));
 	fsprintf_or_return(f,"\tPolicies:%s\n", st->alist?"":" (none)");
-	for (j=0;j<DA_NEL(st->alist);++j) {
+	for (j=0;(unsigned int)j<DA_NEL(st->alist);++j) {
 		slist_t *sl=&DA_INDEX(st->alist,j);
 		unsigned char buf[DNSNAMEBUFSIZE];
 		fsprintf_or_return(f,"\t\t%s: %s%s\n",

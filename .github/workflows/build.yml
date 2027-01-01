@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ main, master ]
 
+permissions:
+  contents: read
+
 # pdnsd uses a pre-generated ./configure from the original 2012 autoconf release.
 # The custom aclocal.m4 macros reference internal autoconf APIs removed in 2.70+,
 # making autoreconf incompatible with modern systems.
@@ -30,7 +33,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential autoconf automake
+          sudo apt-get install -y build-essential
 
       - name: configure
         env:

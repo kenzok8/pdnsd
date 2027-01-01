@@ -442,7 +442,7 @@ int main(int argc,char *argv[])
 	stat_pipe=global.stat_pipe;
 
 	if (!(global.run_as[0] && global.strict_suid)) {
-		for (i=0; i<DA_NEL(servers); i++) {
+		for (i=0; (unsigned int)i<DA_NEL(servers); i++) {
 			servparm_t *sp=&DA_INDEX(servers,i);
 			if (sp->uptest==C_EXEC && sp->uptest_usr[0]=='\0') {
 				uid_t uid=getuid();
@@ -482,7 +482,7 @@ int main(int argc,char *argv[])
 			exit(1);
 		}
 	}
-	for (i=0;i<DA_NEL(servers);i++) {
+	for (i=0;(unsigned int)i<DA_NEL(servers);i++) {
 		if (DA_INDEX(servers,i).uptest==C_PING) {
 			init_ping_socket();
 			break;

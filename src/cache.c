@@ -2449,7 +2449,7 @@ static int dump_cent(int fd, dns_cent_t *cent)
 							rhn2str(p,ucharp dbuf,sizeof(dbuf));
 							n=strlen(dbuf);
 							dbuf[n++] = ' ';
-							if(n>=sizeof(dbuf))
+							if((size_t)n>=sizeof(dbuf))
 								goto hex_dump;
 							rhn2str(skiprhn(p),ucharp dbuf+n,sizeof(dbuf)-n);
 						}
@@ -2484,7 +2484,7 @@ static int dump_cent(int fd, dns_cent_t *cent)
 							rhn2str(p,ucharp dbuf,sizeof(dbuf));
 							n=strlen(dbuf);
 							dbuf[n++] = ' ';
-							if(n>=sizeof(dbuf))
+							if((size_t)n>=sizeof(dbuf))
 								goto hex_dump;
 							q=dbuf+n;
 							rem=sizeof(dbuf)-n;
@@ -2527,7 +2527,7 @@ static int dump_cent(int fd, dns_cent_t *cent)
 							unsigned char *p=(unsigned char *)(rr->data);
 							char *q=dbuf;
 							int j=0,n,rem=sizeof(dbuf);
-							while(j<rr->rdlen) {
+							while((unsigned int)j<rr->rdlen) {
 								unsigned lb;
 								if(rem<3)
 									goto hex_dump;
@@ -2538,7 +2538,7 @@ static int dump_cent(int fd, dns_cent_t *cent)
 								*q++ = '"';
 								--rem;
 								lb=*p++;
-								if((j += lb+1)>rr->rdlen)
+								if((unsigned int)(j += lb+1)>rr->rdlen)
 									goto hex_dump;
 								n=escapestr(charp p,lb,q,rem);
 								if(n<0 || n+1>=rem)
@@ -2596,7 +2596,7 @@ static int dump_cent(int fd, dns_cent_t *cent)
 							rhn2str(p,ucharp dbuf,sizeof(dbuf));
 							n=strlen(dbuf);
 							dbuf[n++] = ' ';
-							if(n>=sizeof(dbuf))
+							if((size_t)n>=sizeof(dbuf))
 								goto hex_dump;
 							rlen=rhnlen(p);
 							hexdump(p+rlen,rr->rdlen-rlen,dbuf+n,sizeof(dbuf)-n);

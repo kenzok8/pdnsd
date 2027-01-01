@@ -141,10 +141,10 @@ static int icmp4_errcmp(char *packet, int plen, struct in_addr *to, char *errmsg
 	char *data;
 
 	/* XXX: lots of memcpy to avoid unaligned accesses on alpha */
-	if (elen<sizeof(struct iphdr))
+	if (elen<0 || (size_t)elen<sizeof(struct iphdr))
 		return 0;
 	memcpy(&iph,errmsg,sizeof(iph));
-	if (iph.ip_p!=IPPROTO_ICMP || elen<iph.ip_hl*4+ICMP_BASEHDR_LEN+sizeof(eiph))
+	if (iph.ip_p!=IPPROTO_ICMP || (size_t)elen<iph.ip_hl*4+ICMP_BASEHDR_LEN+sizeof(eiph))
 		return 0;
 	PDNSD_ASSERT(sizeof(icmph) >= ICMP_BASEHDR_LEN, "icmp4_errcmp: ICMP_BASEHDR_LEN botched");
 	memcpy(&icmph,errmsg+iph.ip_hl*4,ICMP_BASEHDR_LEN);
@@ -281,7 +281,7 @@ static int ping4(struct in_addr addr, int timeout, int rep)
 				int len;
 
 				if ((len=recvfrom(isock,&buf,sizeof(buf),0,(struct sockaddr *)&from,&sl))!=-1) {
-					if (len>sizeof(struct iphdr)) {
+					if ((size_t)len>sizeof(struct iphdr)) {
 						struct iphdr iph;
 
 						memcpy(&iph, buf, sizeof(iph));

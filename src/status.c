@@ -243,7 +243,7 @@ static void *status_thread (void *p)
 					    char *endptr;
 					    indx=strtol(label,&endptr,0);
 					    if(!*endptr) {
-						if (indx<0 || indx>=DA_NEL(servers)) {
+						if (indx<0 || (unsigned int)indx>=DA_NEL(servers)) {
 						    print_serr(rs,"Server index out of range.");
 						    goto free_dnsaddr_label_break;
 						}
@@ -259,7 +259,7 @@ static void *status_thread (void *p)
 					    if(!dnsaddr) {
 						if (indx==-1) {
 						    int i;
-						    for (i=0;i<DA_NEL(servers);++i) {
+						    for (i=0;(unsigned int)i<DA_NEL(servers);++i) {
 							char *servlabel=DA_INDEX(servers,i).label;
 							if (servlabel && !strcmp(servlabel,label))
 							    goto found_label;
@@ -280,7 +280,7 @@ static void *status_thread (void *p)
 						}
 						if(indx==-1) {
 						    int i;
-						    for(i=0;i<DA_NEL(servers);++i) {
+						    for(i=0;(unsigned int)i<DA_NEL(servers);++i) {
 							char *servlabel=DA_INDEX(servers,i).label;
 							if (servlabel && !strcmp(servlabel,label)) {
 							    if(indx!=-1) {

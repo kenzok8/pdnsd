@@ -300,7 +300,7 @@ const unsigned char *rhn2str(const unsigned char *rhn, unsigned char *str, unsig
 				else {
 					unsigned int rem=size-1-j;
 					int n=snprintf(charp &str[j],rem,"\\%03o",c);
-					if(n<0 || n>=rem) {
+					if(n<0 || (unsigned int)n>=rem) {
 						str[j++]='.';
 						goto overflow;
 					}

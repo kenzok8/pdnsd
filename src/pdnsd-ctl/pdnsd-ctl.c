@@ -300,7 +300,7 @@ static void send_string(int fd, const char *s)
 			exit(2);
 		}
 		send_short(fd,len);
-		if (write_all(fd,s,len)!=len) {
+		if ((size_t)write_all(fd,s,len)!=len) {
 			perror("Error: could not write string");
 			close(fd);
 			exit(2);
@@ -396,7 +396,7 @@ int main(int argc, char *argv[])
 		case CMD_HELP: {
 			int i;
 			fputs(version_message,stdout);
-			for(i=0; i<NUM_HELP_MESSAGES; ++i)
+			for(i=0; (size_t)i<NUM_HELP_MESSAGES; ++i)
 				fputs(help_messages[i],stdout);
 		}
 			break;
@@ -616,7 +616,7 @@ int main(int argc, char *argv[])
 				case T_AAAA:
 #endif
 					send_short(pf,nadr);
-					if(write_all(pf,adrbuf,adrbufsz)!=adrbufsz) {
+					if((size_t)write_all(pf,adrbuf,adrbufsz)!=adrbufsz) {
 						perror("Error: could not send IP address(es)");
 						close(pf);
 						exit(2);
@@ -709,7 +709,7 @@ int main(int argc, char *argv[])
 					p=stpcpy(p,argv[i]);
 					*p++ = '\n';
 				}
-				if(write_all(pf,buf,bufsz)!=bufsz) {
+				if((size_t)write_all(pf,buf,bufsz)!=bufsz) {
 					perror("Error: could not write string");
 					close(pf);
 					exit(2);
@@ -734,7 +734,7 @@ int main(int argc, char *argv[])
 				send_short(pf,totsz);
 				for(i=1; i<argc; ++i) {
 					size_t sz=strlen(argv[i])+1;
-					if(write_all(pf,argv[i],sz)!=sz) {
+					if((size_t)write_all(pf,argv[i],sz)!=sz) {
 						perror("Error: could not write string");
 						close(pf);
 						exit(2);

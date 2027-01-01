@@ -536,7 +536,7 @@ inline static rr_bucket_t *randrr(rr_bucket_t *rrb)
 #else
 #define AR_NUM 5
 #endif
-static const int ar_recs[AR_NUM]={T_NS, T_MD, T_MF, T_MB, T_MX
+static const unsigned int ar_recs[AR_NUM]={T_NS, T_MD, T_MF, T_MB, T_MX
 #if IS_CACHED_SRV
 				  ,T_SRV
 #endif
@@ -1949,10 +1949,10 @@ static void *tcp_answer_thread(void *csock)
 		pthread_cleanup_pop(1);  /* free(buf) */
 		pthread_cleanup_push(free,resp);
 		{
-			int err; size_t rsize;
+			ssize_t err; size_t rsize;
 			resp->len=htons(nlen);
 			rsize=dnsmsghdroffset+nlen;
-			if ((err=write_all(sock,resp,rsize))!=rsize) {
+			if ((size_t)(err=write_all(sock,resp,rsize))!=rsize) {
 				DEBUG_MSG("Error while writing to TCP client: %s\n",err==-1?strerror(errno):"unknown error");
 				pthread_exit(NULL); /* resp is freed and socket is closed by cleanup handlers */
 			}

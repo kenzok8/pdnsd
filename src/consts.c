@@ -129,5 +129,5 @@ int lookup_const(const char *name, int len)
 /* Added by Paul Rombouts */
 const char *const_name(int c)
 {
-  return (c>=0 && c<sizeof(const_names)/sizeof(char *))? const_names[c] : "ILLEGAL!";
+  return (c>=0 && (size_t)c<sizeof(const_names)/sizeof(char *))? const_names[c] : "ILLEGAL!";
 }

@@ -162,7 +162,7 @@ const char *loc2str(const void *binary, char *ascii, size_t asclen)
 			       longdeg, longmin, longsec, longsecfrac, eastwest,
 			       altsign, altmeters, altfrac,
 			       sizestr, hpstr, vpstr);
-		if(n<0 || n>=asclen)
+		if(n<0 || (size_t)n>=asclen)
 			return NULL;
 	}
 

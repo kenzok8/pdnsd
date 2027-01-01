@@ -137,7 +137,7 @@ static int uptest (servparm_t *serv, int j)
 				    log_error("getrlimit() failed: %s",strerror(errno));
 				    _exit(1);
 			    }
-			    for (i = 0; i < rl.rlim_max; i++) {
+			    for (i = 0; (rlim_t)i < rl.rlim_max; i++) {
 				    if (fcntl(i, F_SETFD, FD_CLOEXEC) == -1 && errno != EBADF) {
 					    log_error("fcntl(F_SETFD) failed: %s",strerror(errno));
 					    _exit(1);
@@ -752,8 +752,8 @@ void exclusive_unlock_server_data(int retest)
 */
 int change_servers(int i, addr_array ar, int up)
 {
-	int retval=0,j,change,signal_test;
-	int n;
+	int retval=0,change,signal_test;
+	unsigned int j,n;
 	servparm_t *sp;
 
 	pthread_mutex_lock(&servers_lock);
@@ -765,7 +765,6 @@ int change_servers(int i, addr_array ar, int up)
 	if(n != DA_NEL(sp->atup_a) || sp->rootserver>1)
 		change=1;
 	else {
-		int j;
 		for(j=0;j<n;++j)
 			if(!same_inaddr2(&DA_INDEX(ar,j),&DA_INDEX(sp->atup_a,j).a)) {
 				change=1;
